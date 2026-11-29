@@ -1,0 +1,58 @@
+@import "reveal.js/reset.css";
+@import "reveal.js/reveal.css";
+/* dracula : thème léger (pas de polices embarquées), recoloré ci-dessous */
+@import "reveal.js/theme/dracula.css";
+@import "reveal.js/plugin/highlight/monokai.css";
+
+/*
+ * Surcharges communes à toutes les présentations.
+ * Les variables --r-* sont celles des thèmes Reveal.
+ */
+:root {
+  --r-background: #0f172a;
+  --r-background-color: #0f172a;
+  --r-main-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r-heading-font: var(--r-main-font);
+  --r-code-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r-main-font-size: 36px;
+  --r-main-color: #e2e8f0;
+  --r-heading-color: #f8fafc;
+  --r-link-color: #7dd3fc;
+  --r-link-color-dark: #38bdf8;
+  --r-link-color-hover: #bae6fd;
+  --r-bold-color: #fbbf24;
+  --r-italic-color: #cbd5e1;
+  --r-inline-code-color: #86efac;
+  --r-list-bullet-color: #7dd3fc;
+  --r-selection-background-color: #334155;
+  --accent: #fbbf24;
+}
+
+/* Le deck est monté dans #root : il doit occuper tout l'écran. */
+#root {
+  height: 100%;
+}
+
+.reveal .accent {
+  color: var(--accent);
+}
+
+.reveal .columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+  text-align: left;
+}
+
+.reveal pre {
+  width: 100%;
+  font-size: 0.6em;
+}
+
+.reveal pre code {
+  max-height: 560px;
+  padding: 0.75em 1em;
+  border-radius: 8px;
+}

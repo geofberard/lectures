@@ -1,0 +1,93 @@
+export const meta = {
+  title: "Hello World",
+  description: "Présentation de démonstration du socle Reveal.js + MDX.",
+  date: "2026-11-29",
+};
+
+# Hello World
+
+Reveal.js · React · MDX
+
+<Notes>Les notes de l'orateur s'affichent avec la touche S.</Notes>
+
+---
+
+## Du Markdown, tout simplement
+
+- Une slide par bloc séparé par `---`
+- Le **Markdown** classique fonctionne
+- Les tableaux aussi (GFM)
+
+| Touche | Action          |
+| ------ | --------------- |
+| `S`    | Vue orateur     |
+| `O`    | Vue d'ensemble  |
+| `F`    | Plein écran     |
+
+---
+
+## Apparitions progressives
+
+<Fragment as="p">Premier point</Fragment>
+<Fragment as="p" animation="fade-up">Deuxième point</Fragment>
+<Fragment as="p" animation="highlight-current-blue">Troisième point</Fragment>
+
+---
+
+## Du code
+
+```ts [1-2|4-6]
+type Greeting = { name: string };
+const greet = ({ name }: Greeting) => `Hello ${name}`;
+
+export function main() {
+  console.log(greet({ name: "World" }));
+}
+```
+
+---
+
+## Des colonnes
+
+<Columns>
+  <div>
+    ### Gauche
+
+    Du texte à gauche.
+  </div>
+  <div>
+    ### Droite
+
+    Du texte à droite.
+  </div>
+</Columns>
+
+---
+
+<SlideProps backgroundColor="#1e293b" />
+
+## Slides verticales
+
+Descendre avec ↓
+
+***
+
+<SlideProps backgroundColor="#1e293b" />
+
+## Sous-slide
+
+Séparée par `***`
+
+---
+
+<SlideProps autoAnimate />
+
+## Auto-animate
+
+---
+
+<SlideProps autoAnimate />
+
+## Auto-animate
+
+<p className="accent">Les éléments communs s'animent tout seuls.</p>

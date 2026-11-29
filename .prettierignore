@@ -1,0 +1,5 @@
+dist
+node_modules
+package-lock.json
+# Prettier réécrit `***` en `---`, ce qui casserait les slides verticales.
+*.mdx

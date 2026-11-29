@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+}
+
+.home {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.home h1 {
+  font-size: 2.5rem;
+  margin: 0 0 2rem;
+}
+
+.home ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.home a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.home a:hover {
+  border-color: #7dd3fc;
+  background: #1e293b;
+}
+
+.home .title {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.home time,
+.home .description {
+  color: #94a3b8;
+}
+
+.home .description {
+  grid-column: 1 / -1;
+}
