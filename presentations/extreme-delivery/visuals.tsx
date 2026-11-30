@@ -1,4 +1,4 @@
-import { Fragment as ReactFragment, type ReactNode } from "react";
+import { Fragment as ReactFragment, type CSSProperties, type ReactNode } from "react";
 import "./visuals.css";
 
 /*
@@ -402,7 +402,7 @@ export function BeforePath() {
   const pills = [
     { x: 20, title: "Métier", sub: "une solution" },
     { x: 200, title: "Priorisation", sub: "trimestrielle" },
-    { x: 845, title: "Cible", sub: "fixée au départ" },
+    { x: 845, title: "Cible", sub: "fixée au départ", target: true },
   ];
   return (
     <svg
@@ -415,7 +415,7 @@ export function BeforePath() {
       <line x1={350} y1={85} x2={845} y2={85} className="xd-bpath-planned" />
       <line x1={350} y1={85} x2={845} y2={85} className="xd-bpath-walked" />
       {pills.map((p) => (
-        <g key={p.title}>
+        <g key={p.title} className={cx(p.target && "xd-bpath-target")}>
           <rect x={p.x} y={55} width={150} height={60} rx={12} className="xd-bpath-pill" />
           <text x={p.x + 75} y={81} className="xd-bpath-title">
             {p.title}
@@ -503,7 +503,7 @@ export function Responsibilities() {
   return (
     <div className="xd-resp">
       <div className="xd-resp-row">
-        <div className="xd-resp-when">Avant</div>
+        <div className="xd-resp-when xd-when-before">Avant</div>
         <div className="xd-resp-box xd-tone-accent">
           <div className="xd-resp-who">
             Produit <span className="xd-resp-crown">arbitre</span>
@@ -520,7 +520,7 @@ export function Responsibilities() {
       </div>
 
       <div className="xd-resp-row fragment">
-        <div className="xd-resp-when">Maintenant</div>
+        <div className="xd-resp-when xd-when-now">Maintenant</div>
         <div className="xd-resp-shared">
           <div className="xd-resp-box xd-tone-accent">
             <div className="xd-resp-who">
@@ -546,6 +546,25 @@ export function Responsibilities() {
 
 const ROLES = ["Métier", "Produit", "UX", "Devs"];
 
+/** Une couleur par rôle, identique dans les deux schémas. */
+const ROLE_COLOR: Record<string, string> = {
+  Métier: "var(--xd-ink)",
+  Produit: "var(--xd-teal)",
+  UX: "var(--xd-green)",
+  Devs: "var(--xd-sky)",
+};
+
+function RoleNode({ r, x, y, radius }: { r: string; x: number; y: number; radius: number }) {
+  return (
+    <g className="xd-node xd-node-role" style={{ "--role": ROLE_COLOR[r] } as CSSProperties}>
+      <circle cx={x} cy={y} r={radius} />
+      <text x={x} y={y + 7}>
+        {r}
+      </text>
+    </g>
+  );
+}
+
 /** Relais séquentiel versus réseau de collaboration directe. */
 export function RelayVsMesh() {
   const relay = ROLES.map((r, i) => ({ r, x: 44 + i * 111, y: 120 }));
@@ -559,6 +578,7 @@ export function RelayVsMesh() {
   return (
     <div className="xd-relay">
       <figure>
+        <div className="xd-relay-when xd-when-before">Avant</div>
         <svg viewBox="0 0 420 240" role="img" aria-label="Coordination séquentielle">
           <defs>
             <marker
@@ -585,28 +605,43 @@ export function RelayVsMesh() {
             />
           ))}
           {relay.map((n) => (
-            <g key={n.r} className="xd-node xd-node-muted">
-              <circle cx={n.x} cy={n.y} r={36} />
-              <text x={n.x} y={n.y + 7}>
-                {n.r}
-              </text>
-            </g>
+            <RoleNode key={n.r} r={n.r} x={n.x} y={n.y} radius={36} />
           ))}
         </svg>
         <figcaption>Coordination séquentielle</figcaption>
       </figure>
       <figure className="fragment">
+        <div className="xd-relay-when xd-when-now">Maintenant</div>
         <svg viewBox="0 0 420 240" role="img" aria-label="Collaboration continue">
+          <defs>
+            {pairs.map(([a, b]) => (
+              <linearGradient
+                key={a.r + b.r}
+                id={`xd-edge-${ROLES.indexOf(a.r)}${ROLES.indexOf(b.r)}`}
+                gradientUnits="userSpaceOnUse"
+                x1={a.x}
+                y1={a.y}
+                x2={b.x}
+                y2={b.y}
+              >
+                <stop offset="0" style={{ stopColor: ROLE_COLOR[a.r] }} />
+                <stop offset="1" style={{ stopColor: ROLE_COLOR[b.r] }} />
+              </linearGradient>
+            ))}
+          </defs>
           {pairs.map(([a, b]) => (
-            <line key={a.r + b.r} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className="xd-edge-accent" />
+            <line
+              key={a.r + b.r}
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+              className="xd-edge-mesh"
+              stroke={`url(#xd-edge-${ROLES.indexOf(a.r)}${ROLES.indexOf(b.r)})`}
+            />
           ))}
           {mesh.map((n) => (
-            <g key={n.r} className="xd-node xd-node-accent">
-              <circle cx={n.x} cy={n.y} r={40} />
-              <text x={n.x} y={n.y + 7}>
-                {n.r}
-              </text>
-            </g>
+            <RoleNode key={n.r} r={n.r} x={n.x} y={n.y} radius={40} />
           ))}
         </svg>
         <figcaption>Collaboration continue</figcaption>
@@ -758,7 +793,7 @@ export function Shelf() {
           >
             <span>question</span>
             {b.open && (
-              <div className="xd-box-layer xd-tone-accent fragment" data-fragment-index="2">
+              <div className="xd-box-layer xd-tone-sky-light fragment" data-fragment-index="2">
                 ouverte
               </div>
             )}
@@ -766,7 +801,7 @@ export function Shelf() {
               <div
                 className={cx(
                   "xd-box-layer fragment",
-                  b.open === "done" ? "xd-tone-green" : "xd-tone-accent",
+                  b.open === "done" ? "xd-tone-accent" : "xd-tone-sky-light",
                 )}
                 data-fragment-index="3"
               >
@@ -905,7 +940,7 @@ export function Chat({
   fragment,
 }: {
   title: string;
-  tone?: "muted" | "accent";
+  tone?: "muted" | "accent" | "sky" | "orange";
   messages: ChatMessage[];
   fragment?: boolean;
 }) {

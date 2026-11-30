@@ -1,23 +1,202 @@
 /* Styles propres à la présentation « Extreme Delivery ». */
 
+/* Polices de la marque lesfurets : Fira Sans pour les titres, Fira Sans Condensed pour le texte. */
+@import "@fontsource/fira-sans/600.css";
+@import "@fontsource/fira-sans/700.css";
+@import "@fontsource/fira-sans-condensed/400.css";
+@import "@fontsource/fira-sans-condensed/400-italic.css";
+@import "@fontsource/fira-sans-condensed/500.css";
+@import "@fontsource/fira-sans-condensed/600.css";
+@import "@fontsource/fira-sans-condensed/700.css";
+@import "@fontsource/fira-sans-condensed/800.css";
+
+/*
+ * Charte graphique lesfurets, d'après le thème du template PowerPoint de l'entreprise :
+ * indigo #2a3775 (couleur principale), bleu ciel #12abf6, bleu #0086d3, turquoise #00aeb3 / #02d1af,
+ * vert #018670, ardoise #4e6174 (réservée aux détails), gris clair #f9fafb, orange #ff613e (petites touches).
+ * Texte courant en indigo : le bleu ciel est trop peu contrasté sur blanc (2,5:1).
+ * `html:root` l'emporte sur le `:root` du thème commun quel que soit l'ordre de chargement.
+ */
+html:root {
+  --r-background: #ffffff;
+  --r-background-color: #ffffff;
+  --r-main-font: "Fira Sans Condensed", system-ui, sans-serif;
+  --r-heading-font: "Fira Sans", "Fira Sans Condensed", system-ui, sans-serif;
+  --r-main-color: #2a3775;
+  --r-heading-color: #2a3775;
+  --r-link-color: #0086d3;
+  --r-link-color-dark: #2a3775;
+  --r-link-color-hover: #12abf6;
+  --r-bold-color: #2a3775;
+  --r-italic-color: #2a3775;
+  --r-inline-code-color: #0086d3;
+  --r-list-bullet-color: #12abf6;
+  --r-selection-background-color: #c0e9fd;
+  --accent: #00aeb3;
+}
+
 .reveal {
-  --xd-amber: #fbbf24;
-  --xd-sky: #7dd3fc;
-  --xd-green: #86efac;
-  --xd-rose: #fda4af;
-  --xd-muted: #94a3b8;
-  --xd-line: #334155;
-  --xd-panel: #1e293b;
+  --xd-ink: #2a3775;
+  --xd-orange: #ff613e;
+  --xd-teal: #00aeb3;
+  --xd-sky: #0086d3;
+  --xd-sky-light: #12abf6;
+  --xd-green: #018670;
+  --xd-rose: #e71a26;
+  --xd-muted: #4e6174;
+  --xd-line: #cbd4dc;
+  --xd-panel: #f9fafb;
+  --xd-chapter-shadow: 0 6px 16px rgb(42 55 117 / 0.35);
+}
+
+/* Barre de progression et flèches aux couleurs de la marque. */
+.reveal .progress {
+  color: var(--xd-sky-light);
+}
+
+.reveal .controls {
+  color: var(--xd-ink);
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: var(--xd-muted);
+  font-family: var(--r-main-font);
+}
+
+/*
+ * Slides sur fond bleu (couverture, chapitres) : `data-state="xd-on-blue"` ajoute cette classe
+ * au conteneur Reveal, on passe alors flèches, progression et numéro en blanc.
+ */
+.xd-on-blue .reveal .controls,
+.xd-on-blue.reveal .controls,
+.xd-on-blue .reveal .progress,
+.xd-on-blue.reveal .progress,
+.xd-on-blue .reveal .slide-number,
+.xd-on-blue.reveal .slide-number {
+  color: #ffffff;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  text-transform: none;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- */
+/* Mise en page des slides (config : center false, display flex)     */
+/* ---------------------------------------------------------------- */
+
+/* Chaque slide occupe tout le cadre ; son contenu est centré verticalement. */
+.reveal .slides section {
+  height: 100%;
+}
+
+.reveal .slides section:not(.stack) {
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/*
+ * Slide de contenu, comme la disposition « Titre et sous-titre » du template :
+ * sur-titre bleu ciel (le chapitre) et titre indigo en haut à gauche,
+ * puis le contenu centré dans l'espace restant (voir BrandSlide.tsx).
+ */
+.reveal .slides section[data-kicker] {
+  justify-content: flex-start;
+  padding: 18px 26px 30px;
+}
+
+.reveal .slides section[data-kicker]::before {
+  content: attr(data-kicker);
+  color: var(--xd-sky-light);
+  font-size: 0.65em;
+  font-weight: 600;
+  text-align: left;
+}
+
+.reveal .slides section[data-kicker] > h2 {
+  margin: 0.05em 0 0;
+  font-size: 1.25em;
+  text-align: left;
+}
+
+/* Zone de contenu : centrée verticalement ; à l'intérieur, flux normal (marges fusionnées). */
+.reveal .slides .xd-slide-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* Slide de chapitre, comme la disposition « Grande partie » : plein fond bleu, texte blanc. */
+.reveal .slides section.xd-chapter-slide .xd-slide-body {
+  align-items: center;
+}
+
+/*
+ * Trait et numéro indigo, la couleur des titres : du relief sur le fond bleu.
+ * Le trait est un pseudo-élément pour porter la même ombre que la cartouche,
+ * sinon il paraît plus clair qu'elle alors que la couleur est identique.
+ */
+.reveal .slides section.xd-chapter-slide .xd-chapter {
+  position: relative;
+  border-left: none;
+  /* 8 px de trait + 24 px d'écart avec le texte. */
+  padding-left: calc(24px + 8px);
+}
+
+.reveal .slides section.xd-chapter-slide .xd-chapter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  border-radius: 4px;
+  background: var(--xd-ink);
+  box-shadow: var(--xd-chapter-shadow);
+}
+
+.reveal .slides section.xd-chapter-slide .xd-chapter-n {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  font-size: 0.55em;
+  border-radius: 999px;
+  background: var(--xd-ink);
+  box-shadow: var(--xd-chapter-shadow);
+  color: #ffffff;
+  letter-spacing: 0.1em;
+}
+
+.reveal .slides section.xd-chapter-slide h2,
+.reveal .slides section.xd-chapter-slide .xd-chapter-sub {
+  color: #ffffff;
+}
+
+/* Couverture : texte à gauche, grand arc bleu à droite. */
+.reveal .slides section.xd-title-slide .xd-slide-body {
+  align-items: flex-start;
+  padding-left: 40px;
 }
 
 .reveal .xd-tone-accent {
-  --tone: var(--xd-amber);
+  --tone: var(--xd-teal);
 }
 .reveal .xd-tone-sky {
   --tone: var(--xd-sky);
 }
+.reveal .xd-tone-sky-light {
+  --tone: var(--xd-sky-light);
+}
 .reveal .xd-tone-green {
   --tone: var(--xd-green);
+}
+.reveal .xd-tone-orange {
+  --tone: var(--xd-orange);
 }
 .reveal .xd-tone-rose {
   --tone: var(--xd-rose);
@@ -45,6 +224,11 @@
   color: var(--xd-muted);
 }
 
+/* Le gras reste gras, mais garde le gris du détail. */
+.reveal .muted strong {
+  color: inherit;
+}
+
 .reveal .sky {
   color: var(--xd-sky);
 }
@@ -53,21 +237,37 @@
 /* Titre de la présentation                                         */
 /* ---------------------------------------------------------------- */
 
+/*
+ * Le cercle de la couverture (fond de slide, voir slides.mdx) est dimensionné en vh / vw :
+ * son bord gauche reste à droite de ce bloc quel que soit le format de l'écran.
+ */
+.reveal .xd-title {
+  max-width: 740px;
+  text-align: left;
+}
+
 .reveal .xd-title h1 {
-  font-size: 2.1em;
+  margin: 0 0 0.15em;
+  color: var(--xd-ink);
+  font-size: 1.75em;
   line-height: 1.15;
   text-transform: none;
 }
 
 .reveal .xd-title .xd-kicker {
-  color: var(--xd-amber);
+  margin: 0 0 0.3em;
+  color: var(--xd-orange);
   font-size: 0.7em;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
+.reveal .xd-title .lead {
+  margin-top: 0;
+}
+
 .reveal .xd-title .xd-author {
-  margin-top: 1.6em;
+  margin-top: 0.8em;
   font-size: 0.7em;
   color: var(--xd-muted);
 }
@@ -79,24 +279,28 @@
 .reveal .xd-chapter {
   text-align: left;
   padding-left: 1em;
-  border-left: 6px solid var(--xd-amber);
+  border-left: 6px solid var(--xd-orange);
 }
 
 .reveal .xd-chapter-n {
   font-size: 0.8em;
   font-weight: 700;
-  color: var(--xd-amber);
+  color: var(--xd-orange);
   letter-spacing: 0.15em;
 }
 
 .reveal .xd-chapter h2 {
   font-size: 2em;
-  margin: 0.15em 0 0.3em;
+  margin: 0.15em 0 0.1em;
 }
 
 .reveal .xd-chapter-sub {
   font-size: 0.8em;
   color: var(--xd-muted);
+}
+
+.reveal .xd-chapter-sub > p {
+  margin: 0;
 }
 
 /* ---------------------------------------------------------------- */
@@ -122,7 +326,7 @@
   color: var(--xd-sky);
 }
 .reveal .xd-tag-hypothese {
-  color: var(--xd-amber);
+  color: var(--xd-orange);
 }
 .reveal .xd-tag-question {
   color: var(--xd-rose);
@@ -164,11 +368,11 @@
   font-size: 1.4em;
   line-height: 1.3;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--xd-ink);
 }
 
 .reveal .xd-statement-text strong {
-  color: var(--xd-amber);
+  color: var(--xd-orange);
 }
 
 .reveal .xd-statement-small {
@@ -181,7 +385,7 @@
   max-width: 1000px;
   padding: 0.5em 0.9em;
   border-left: 5px solid var(--xd-rose);
-  background: rgb(253 164 175 / 0.08);
+  background: color-mix(in srgb, var(--xd-rose) 6%, transparent);
   font-size: 0.6em;
   text-align: left;
 }
@@ -223,7 +427,7 @@
 
 .reveal .xd-flow-sub {
   font-size: 0.88em;
-  color: var(--r-main-color);
+  color: var(--xd-muted);
   line-height: 1.2;
   margin-top: 0.2em;
 }
@@ -279,26 +483,36 @@
 
 .reveal .xd-bpath-link,
 .reveal .xd-bpath-walked {
-  stroke: var(--xd-muted);
+  stroke: var(--xd-teal);
   stroke-width: 6;
   stroke-linecap: round;
 }
 
 .reveal .xd-bpath-planned {
-  stroke: var(--xd-muted);
+  stroke: var(--xd-teal);
   stroke-width: 14;
   stroke-dasharray: 2 10;
   opacity: 0.35;
 }
 
 .reveal .xd-bpath-pill {
-  fill: var(--xd-panel);
-  stroke: var(--xd-muted);
+  fill: color-mix(in srgb, var(--xd-sky) 8%, var(--xd-panel));
+  stroke: var(--xd-sky);
   stroke-width: 2;
 }
 
+/* La cible fixée au départ : même vert que le drapeau du schéma « maintenant ». */
+.reveal .xd-bpath-target .xd-bpath-pill {
+  fill: color-mix(in srgb, var(--xd-green) 8%, var(--xd-panel));
+  stroke: var(--xd-green);
+}
+
+.reveal .xd-bpath-target .xd-bpath-title {
+  fill: var(--xd-green);
+}
+
 .reveal .xd-bpath-title {
-  fill: #e2e8f0;
+  fill: var(--xd-ink);
   font-size: 20px;
   font-weight: 700;
   text-anchor: middle;
@@ -312,12 +526,12 @@
 
 .reveal .xd-bpath-node {
   fill: var(--xd-panel);
-  stroke: var(--xd-muted);
+  stroke: var(--xd-sky);
   stroke-width: 4;
 }
 
 .reveal .xd-bpath-num {
-  fill: var(--xd-muted);
+  fill: var(--xd-sky);
   font-size: 17px;
   font-weight: 800;
   text-anchor: middle;
@@ -332,7 +546,7 @@
 
 .reveal .xd-path-line {
   fill: none;
-  stroke: var(--xd-amber);
+  stroke: var(--xd-teal);
   stroke-width: 6;
   stroke-linecap: round;
 }
@@ -460,12 +674,14 @@
 }
 
 .reveal .xd-timeline-line {
+  /* Du centre du premier cercle au centre du dernier (3 colonnes séparées par 2 gaps de 1em),
+     à mi-hauteur des cercles (32 px + 2 × 5 px de bordure = 42 px). */
   position: absolute;
-  top: 14px;
-  left: 16%;
-  right: 16%;
+  top: 19px;
+  left: calc((100% - 2em) / 6);
+  right: calc((100% - 2em) / 6);
   height: 4px;
-  background: linear-gradient(90deg, var(--xd-muted), var(--xd-amber));
+  background: var(--xd-teal);
   border-radius: 2px;
 }
 
@@ -481,18 +697,19 @@
   height: 32px;
   border-radius: 50%;
   background: var(--r-background-color);
-  border: 5px solid var(--xd-amber);
+  border: 5px solid var(--xd-teal);
 }
 
 .reveal .xd-timeline-day {
   margin-top: 0.4em;
   font-weight: 700;
-  color: var(--xd-amber);
+  color: var(--xd-teal);
   font-size: 0.75em;
 }
 
 .reveal .xd-timeline-what {
   font-size: 0.62em;
+  color: var(--xd-muted);
   max-width: 12em;
 }
 
@@ -553,7 +770,7 @@
   padding: 0.5em 0.9em;
   border-radius: 12px;
   border: 2px solid var(--xd-sky);
-  background: rgb(125 211 252 / 0.08);
+  background: color-mix(in srgb, var(--xd-sky) 7%, transparent);
   max-width: 15em;
 }
 
@@ -592,8 +809,8 @@
   text-align: center;
   font-weight: 700;
   font-size: 1.1em;
-  border: 3px solid var(--xd-amber);
-  background: rgb(251 191 36 / 0.1);
+  border: 3px solid var(--xd-teal);
+  background: color-mix(in srgb, var(--xd-teal) 10%, transparent);
 }
 
 /* ---------------------------------------------------------------- */
@@ -607,7 +824,7 @@
 
 .reveal .xd-loop-outer path {
   fill: none;
-  stroke: var(--xd-amber);
+  stroke: var(--xd-teal);
   stroke-width: 5;
 }
 
@@ -618,7 +835,7 @@
 }
 
 .reveal .xd-marker-amber {
-  fill: var(--xd-amber);
+  fill: var(--xd-teal);
 }
 
 .reveal .xd-marker-sky {
@@ -626,13 +843,13 @@
 }
 
 .reveal .xd-loop-monday rect {
-  fill: #0f172a;
-  stroke: var(--xd-amber);
+  fill: #ffffff;
+  stroke: var(--xd-teal);
   stroke-width: 3;
 }
 
 .reveal .xd-loop-monday text {
-  fill: var(--xd-amber);
+  fill: var(--xd-teal);
   font-size: 22px;
   font-weight: 700;
   text-anchor: middle;
@@ -718,8 +935,8 @@
   padding: 0.05em 0.5em;
   font-size: 0.85em;
   border-radius: 999px;
-  background: var(--xd-amber);
-  color: #0f172a;
+  background: var(--xd-teal);
+  color: #ffffff;
   vertical-align: middle;
 }
 
@@ -742,7 +959,7 @@
   align-items: center;
   gap: 0.6em;
   padding: 1.2em 0.8em 0.6em;
-  border: 2px dashed var(--xd-amber);
+  border: 2px dashed var(--xd-orange);
   border-radius: 16px;
 }
 
@@ -753,14 +970,14 @@
   transform: translateX(-50%);
   padding: 0 0.6em;
   background: var(--r-background-color);
-  color: var(--xd-amber);
+  color: var(--xd-orange);
   font-weight: 700;
   white-space: nowrap;
 }
 
 .reveal .xd-resp-both {
   font-size: 1.6em;
-  color: var(--xd-amber);
+  color: var(--xd-teal);
 }
 
 /* ---------------------------------------------------------------- */
@@ -782,6 +999,19 @@
   width: 100%;
 }
 
+/* Comparaisons avant / maintenant : « Avant » toujours en bleu, « Maintenant » toujours en orange. */
+.reveal .xd-when-before {
+  color: var(--xd-sky);
+}
+.reveal .xd-when-now {
+  color: var(--xd-orange);
+}
+
+.reveal .xd-relay-when {
+  font-size: 0.75em;
+  font-weight: 800;
+}
+
 .reveal .xd-relay figcaption {
   font-size: 0.65em;
   font-weight: 700;
@@ -789,7 +1019,7 @@
 
 .reveal .xd-node circle {
   stroke-width: 3;
-  fill: #0f172a;
+  fill: #ffffff;
 }
 
 .reveal .xd-node text {
@@ -798,29 +1028,19 @@
   text-anchor: middle;
 }
 
-.reveal .xd-node-muted circle {
-  stroke: var(--xd-muted);
+/* Schémas relais / réseau : une couleur par rôle (--role), fond teinté. */
+.reveal .xd-node-role circle {
+  stroke: var(--role);
+  fill: color-mix(in srgb, var(--role) 12%, #ffffff);
 }
-.reveal .xd-node-muted text {
-  fill: var(--xd-muted);
-}
-.reveal .xd-node-accent circle {
-  stroke: var(--xd-amber);
-}
-.reveal .xd-node-accent text {
-  fill: var(--xd-amber);
+.reveal .xd-node-role text {
+  fill: var(--role);
 }
 
-.reveal .xd-edge-muted {
-  stroke: var(--xd-muted);
-  stroke-width: 3;
-  stroke-dasharray: 8 6;
-}
-
-.reveal .xd-edge-accent {
-  stroke: var(--xd-amber);
-  stroke-width: 3;
-  opacity: 0.6;
+.reveal .xd-edge-mesh {
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.55;
 }
 
 /* ---------------------------------------------------------------- */
@@ -860,14 +1080,14 @@
   justify-content: center;
   font-size: 0.6em;
   font-weight: 700;
-  background: rgb(125 211 252 / 0.15);
+  background: color-mix(in srgb, var(--xd-sky) 12%, transparent);
   border-top: 3px solid var(--xd-sky);
   border-bottom: 3px solid var(--xd-sky);
 }
 
 .reveal .xd-neck-stage.xd-neck-narrow {
   height: 32%;
-  background: rgb(253 164 175 / 0.25);
+  background: color-mix(in srgb, var(--xd-rose) 14%, transparent);
   border-color: var(--xd-rose);
   color: var(--xd-rose);
 }
@@ -908,7 +1128,7 @@
   padding: 0.4em 0.6em;
   border-radius: 12px;
   border: 2px solid var(--xd-sky);
-  background: rgb(125 211 252 / 0.08);
+  background: color-mix(in srgb, var(--xd-sky) 7%, transparent);
   font-size: 0.55em;
 }
 
@@ -954,7 +1174,7 @@
 .reveal .xd-cycles-bar span {
   font-size: 0.45em;
   font-weight: 700;
-  color: #0f172a;
+  color: #ffffff;
 }
 
 .reveal .xd-cycles-label {
@@ -1037,7 +1257,7 @@
 .reveal .xd-versus-sep {
   align-self: center;
   font-size: 1.2em;
-  color: var(--xd-amber);
+  color: var(--xd-teal);
   font-weight: 700;
 }
 
@@ -1048,7 +1268,7 @@
 }
 
 .reveal .xd-big-question em {
-  color: var(--xd-amber);
+  color: var(--xd-orange);
   font-style: normal;
 }
 
@@ -1104,7 +1324,8 @@
   place-items: center;
   border: 3px solid var(--tone);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--tone) 22%, var(--xd-panel));
+  /* Fond clair (12 %) pour que le texte et la bordure ressortent. */
+  background: color-mix(in srgb, var(--tone) 12%, var(--xd-panel));
   color: var(--tone);
   font-weight: 700;
 }
@@ -1118,14 +1339,14 @@
 
 .reveal .xd-shelf-step {
   padding: 0.4em 0.7em;
-  border-left: 4px solid var(--xd-amber);
+  border-left: 4px solid var(--xd-teal);
   font-size: 0.6em;
   text-align: left;
 }
 
 .reveal .xd-shelf-when {
   display: block;
-  color: var(--xd-amber);
+  color: var(--xd-teal);
   font-weight: 700;
 }
 
@@ -1152,7 +1373,7 @@
 
 .reveal .xd-branches-long {
   fill: none;
-  stroke: var(--xd-amber);
+  stroke: var(--xd-teal);
   stroke-width: 5;
 }
 
@@ -1196,7 +1417,7 @@
 }
 
 .reveal .xd-agenda-n {
-  color: var(--xd-amber);
+  color: var(--xd-orange);
   font-weight: 800;
 }
 
@@ -1209,6 +1430,11 @@
   font-size: 0.8em;
 }
 
+/* Le pari (slide 12) : même turquoise que « Cycle » et les sous-titres de la slide suivante. */
+.reveal .xd-bet strong {
+  color: var(--xd-teal);
+}
+
 .reveal .xd-statement-follow {
   margin-top: 1.4em;
   font-size: 0.95em;
@@ -1216,7 +1442,8 @@
 }
 
 .reveal .xd-statement-follow em {
-  color: var(--xd-amber);
+  /* Turquoise, pour varier avec l'orange de la conclusion au-dessus. */
+  color: var(--xd-teal);
   font-style: normal;
   font-weight: 700;
 }
@@ -1251,11 +1478,11 @@
   margin-left: 0.3em;
   font-size: 0.7em;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--r-main-color);
 }
 
 .reveal .xd-switch-arrow {
-  color: var(--xd-amber);
+  color: var(--xd-teal);
   font-weight: 700;
 }
 
@@ -1290,9 +1517,14 @@
   font-weight: 600;
 }
 
+/* Rituels clés (démo, synchro) : texte de la couleur du fond, comme la pastille « Cycle ». */
+.reveal .xd-week-slot.xd-tone-accent {
+  color: var(--tone);
+}
+
 .reveal .xd-subtitle {
   margin: 1em 0 0.4em;
-  color: var(--xd-amber);
+  color: var(--xd-teal);
   font-size: 0.8em;
   font-weight: 700;
 }
@@ -1311,7 +1543,7 @@
   overflow: hidden;
   border: 2px solid var(--tone);
   border-radius: 18px;
-  background: #0b1220;
+  background: #ffffff;
   text-align: left;
 }
 
@@ -1348,7 +1580,15 @@
 .reveal .xd-chat-right {
   align-self: flex-end;
   border-bottom-right-radius: 4px;
-  background: color-mix(in srgb, var(--tone) 28%, var(--xd-panel));
+  /* Mêmes interlocuteurs avant et maintenant : seul le cadre (--tone) porte la différence. */
+  background: color-mix(in srgb, var(--xd-sky) 28%, var(--xd-panel));
+  /* Un poil plus petit : les deux réponses du produit tiennent sur deux lignes. */
+  font-size: 0.9em;
+}
+
+/* Le nom garde la même taille que « Dev » malgré le texte réduit de la bulle. */
+.reveal .xd-chat-right .xd-chat-who {
+  font-size: calc(0.8em / 0.9);
 }
 
 .reveal .xd-chat-who {
@@ -1357,10 +1597,6 @@
   color: var(--xd-sky);
   font-size: 0.8em;
   font-weight: 700;
-}
-
-.reveal .xd-chat-right .xd-chat-who {
-  color: var(--tone);
 }
 
 /* ---------------------------------------------------------------- */
@@ -1385,21 +1621,21 @@
   text-align: right;
   font-size: 0.75em;
   font-weight: 800;
-  color: var(--xd-muted);
+  color: var(--xd-sky);
 }
 
 .reveal .xd-who-now .xd-who-when {
-  color: var(--xd-amber);
+  color: var(--xd-orange);
 }
 
 .reveal .xd-who-link {
-  color: var(--xd-muted);
+  color: var(--xd-sky);
   font-size: 0.8em;
   font-weight: 800;
 }
 
 .reveal .xd-who-now .xd-who-link {
-  color: var(--xd-amber);
+  color: var(--xd-orange);
 }
 
 .reveal .xd-who-role {
@@ -1411,9 +1647,15 @@
   padding: 0.5em;
   border: 2px solid var(--xd-line);
   border-radius: 14px;
-  color: #e2e8f0;
+  color: var(--r-main-color);
   font-size: 0.7em;
   font-weight: 700;
+}
+
+/* Avant : rôles en bleu (Maintenant : en orange, via .xd-who-on). */
+.reveal .xd-who-row:not(.xd-who-now) .xd-who-role {
+  border-color: var(--xd-sky);
+  background: color-mix(in srgb, var(--xd-sky) 8%, transparent);
 }
 
 .reveal .xd-who-bulbs {
@@ -1432,9 +1674,9 @@
 }
 
 .reveal .xd-who-on {
-  border-color: var(--xd-amber);
-  background: color-mix(in srgb, var(--xd-amber) 12%, transparent);
-  color: #f8fafc;
+  border-color: var(--xd-orange);
+  background: color-mix(in srgb, var(--xd-orange) 10%, transparent);
+  color: var(--xd-ink);
 }
 
 .reveal .xd-who-badge {
@@ -1443,8 +1685,8 @@
   right: -0.5em;
   padding: 0.1em 0.5em;
   border-radius: 999px;
-  background: var(--xd-amber);
-  color: #0f172a;
+  background: var(--xd-orange);
+  color: #ffffff;
   font-size: 0.7em;
   font-weight: 800;
 }
@@ -1500,7 +1742,7 @@
 }
 
 .reveal .xd-xpdiff-item strong {
-  color: #f8fafc;
+  color: var(--xd-ink);
 }
 
 .reveal .xd-xpdiff-keep {
@@ -1538,7 +1780,7 @@
 }
 
 .reveal .xd-shift-head-after {
-  color: var(--xd-amber);
+  color: var(--xd-teal);
 }
 
 .reveal .xd-shift-role {
@@ -1557,7 +1799,7 @@
 }
 
 .reveal .xd-shift-arrow {
-  color: var(--xd-amber);
+  color: var(--xd-teal);
   font-weight: 800;
 }
 
@@ -1571,7 +1813,7 @@
 
 .reveal .xd-needs-title {
   margin: 0 0 0.3em;
-  color: var(--xd-amber);
+  color: var(--xd-teal);
   font-size: 0.7em;
   font-weight: 800;
 }
@@ -1602,18 +1844,18 @@
 
 .reveal .xd-cycle-arc {
   fill: none;
-  stroke: var(--xd-amber);
+  stroke: var(--xd-teal);
   stroke-width: 5;
 }
 
 .reveal .xd-cycle-node rect {
   fill: var(--xd-panel);
-  stroke: var(--xd-amber);
+  stroke: var(--xd-teal);
   stroke-width: 3;
 }
 
 .reveal .xd-cycle-label {
-  fill: #f8fafc;
+  fill: var(--xd-ink);
   font-size: 26px;
   font-weight: 800;
   text-anchor: middle;
