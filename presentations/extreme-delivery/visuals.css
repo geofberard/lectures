@@ -1,0 +1,1633 @@
+/* Styles propres à la présentation « Extreme Delivery ». */
+
+.reveal {
+  --xd-amber: #fbbf24;
+  --xd-sky: #7dd3fc;
+  --xd-green: #86efac;
+  --xd-rose: #fda4af;
+  --xd-muted: #94a3b8;
+  --xd-line: #334155;
+  --xd-panel: #1e293b;
+}
+
+.reveal .xd-tone-accent {
+  --tone: var(--xd-amber);
+}
+.reveal .xd-tone-sky {
+  --tone: var(--xd-sky);
+}
+.reveal .xd-tone-green {
+  --tone: var(--xd-green);
+}
+.reveal .xd-tone-rose {
+  --tone: var(--xd-rose);
+}
+.reveal .xd-tone-muted {
+  --tone: var(--xd-muted);
+}
+
+.reveal h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+.reveal .lead {
+  font-size: 0.8em;
+  color: var(--xd-muted);
+  margin: 0.4em 0;
+}
+
+.reveal .small {
+  font-size: 0.65em;
+}
+
+.reveal .muted {
+  color: var(--xd-muted);
+}
+
+.reveal .sky {
+  color: var(--xd-sky);
+}
+
+/* ---------------------------------------------------------------- */
+/* Titre de la présentation                                         */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-title h1 {
+  font-size: 2.1em;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.reveal .xd-title .xd-kicker {
+  color: var(--xd-amber);
+  font-size: 0.7em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.reveal .xd-title .xd-author {
+  margin-top: 1.6em;
+  font-size: 0.7em;
+  color: var(--xd-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Chapitres                                                        */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-chapter {
+  text-align: left;
+  padding-left: 1em;
+  border-left: 6px solid var(--xd-amber);
+}
+
+.reveal .xd-chapter-n {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--xd-amber);
+  letter-spacing: 0.15em;
+}
+
+.reveal .xd-chapter h2 {
+  font-size: 2em;
+  margin: 0.15em 0 0.3em;
+}
+
+.reveal .xd-chapter-sub {
+  font-size: 0.8em;
+  color: var(--xd-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Étiquettes épistémiques                                          */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-tag {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  vertical-align: middle;
+}
+
+.reveal .xd-tag-fait {
+  color: var(--xd-green);
+}
+.reveal .xd-tag-interpretation {
+  color: var(--xd-sky);
+}
+.reveal .xd-tag-hypothese {
+  color: var(--xd-amber);
+}
+.reveal .xd-tag-question {
+  color: var(--xd-rose);
+}
+
+.reveal .xd-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+  margin-top: 0.8em;
+}
+
+.reveal .xd-legend > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.reveal .xd-legend .xd-tag {
+  font-size: 19px;
+}
+
+.reveal .xd-legend small {
+  font-size: 0.6em;
+  color: var(--xd-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Phrases clés                                                     */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-statement {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.reveal .xd-statement-text {
+  font-size: 1.4em;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.reveal .xd-statement-text strong {
+  color: var(--xd-amber);
+}
+
+.reveal .xd-statement-small {
+  font-size: 0.75em;
+  color: var(--xd-muted);
+}
+
+.reveal .xd-caveat {
+  margin: 0.8em auto 0;
+  max-width: 1000px;
+  padding: 0.5em 0.9em;
+  border-left: 5px solid var(--xd-rose);
+  background: rgb(253 164 175 / 0.08);
+  font-size: 0.6em;
+  text-align: left;
+}
+
+.reveal .xd-caveat p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Flux                                                             */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-flow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.35em;
+  margin: 0.4em 0;
+  font-size: 0.62em;
+}
+
+.reveal .xd-flow-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.45em 0.8em;
+  border: 2px solid var(--tone);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  min-width: 4.5em;
+  max-width: 11em;
+}
+
+.reveal .xd-flow-label {
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.reveal .xd-flow-sub {
+  font-size: 0.88em;
+  color: var(--r-main-color);
+  line-height: 1.2;
+  margin-top: 0.2em;
+}
+
+.reveal .xd-flow-arrow,
+.reveal .xd-flow-loop {
+  align-self: center;
+  color: var(--tone);
+  font-weight: 700;
+}
+
+.reveal .xd-flow-loop {
+  font-size: 1.6em;
+  margin-left: 0.2em;
+}
+
+.reveal .xd-flow.xd-big {
+  font-size: 0.85em;
+}
+
+/* ---------------------------------------------------------------- */
+/* Avant / maintenant : piste vers une cible, chemin appris           */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-band {
+  margin: 0.2em 0 0.5em;
+}
+
+.reveal .xd-band-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.25em;
+  font-size: 0.7em;
+  font-weight: 800;
+  color: var(--tone);
+}
+
+.reveal .xd-band-label small {
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--xd-muted);
+}
+
+.reveal .xd-band .xd-flow {
+  margin: 0;
+}
+
+.reveal .xd-path {
+  display: block;
+  width: 100%;
+}
+
+.reveal .xd-bpath-link,
+.reveal .xd-bpath-walked {
+  stroke: var(--xd-muted);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.reveal .xd-bpath-planned {
+  stroke: var(--xd-muted);
+  stroke-width: 14;
+  stroke-dasharray: 2 10;
+  opacity: 0.35;
+}
+
+.reveal .xd-bpath-pill {
+  fill: var(--xd-panel);
+  stroke: var(--xd-muted);
+  stroke-width: 2;
+}
+
+.reveal .xd-bpath-title {
+  fill: #e2e8f0;
+  font-size: 20px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.reveal .xd-bpath-sub {
+  fill: var(--xd-muted);
+  font-size: 16px;
+  text-anchor: middle;
+}
+
+.reveal .xd-bpath-node {
+  fill: var(--xd-panel);
+  stroke: var(--xd-muted);
+  stroke-width: 4;
+}
+
+.reveal .xd-bpath-num {
+  fill: var(--xd-muted);
+  font-size: 17px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.reveal .xd-path-alt line {
+  stroke: var(--xd-muted);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  opacity: 0.6;
+}
+
+.reveal .xd-path-line {
+  fill: none;
+  stroke: var(--xd-amber);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.reveal .xd-path-node {
+  fill: var(--xd-panel);
+  stroke: var(--xd-sky);
+  stroke-width: 4;
+}
+
+.reveal .xd-path-num {
+  fill: var(--xd-sky);
+  font-size: 17px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.reveal .xd-path-flag {
+  fill: var(--xd-green);
+  font-size: 44px;
+  text-anchor: middle;
+}
+
+.reveal .xd-path-caption {
+  fill: var(--xd-green);
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: end;
+}
+
+.reveal .xd-path-hint {
+  fill: var(--xd-muted);
+  font-size: 17px;
+  font-style: italic;
+  text-anchor: middle;
+}
+
+/* ---------------------------------------------------------------- */
+/* Cartes, grilles, bulles                                          */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-grid {
+  display: grid;
+  gap: 0.6em;
+  text-align: left;
+}
+
+.reveal .xd-card {
+  padding: 0.6em 0.8em;
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--tone) 60%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+  font-size: 0.62em;
+  line-height: 1.35;
+}
+
+.reveal .xd-card-icon {
+  font-size: 1.4em;
+  line-height: 1;
+  margin-bottom: 0.25em;
+}
+
+.reveal .xd-card-title {
+  font-weight: 700;
+  color: var(--tone);
+  margin-bottom: 0.25em;
+}
+
+.reveal .xd-card-body p {
+  margin: 0.2em 0;
+}
+
+.reveal .xd-card-body .muted {
+  font-size: 1em;
+}
+
+.reveal .xd-bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.reveal .xd-bubble {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+  padding: 0.45em 0.8em;
+  border-radius: 16px;
+  border: 2px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  font-size: 0.62em;
+  text-align: left;
+}
+
+.reveal .xd-bubble-left {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.reveal .xd-bubble-right {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.reveal .xd-bubble-who {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--tone);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------------------------------------------------------------- */
+/* Frise du week-end et barres                                      */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em;
+  margin: 1em 0 0.6em;
+}
+
+.reveal .xd-timeline-line {
+  position: absolute;
+  top: 14px;
+  left: 16%;
+  right: 16%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--xd-muted), var(--xd-amber));
+  border-radius: 2px;
+}
+
+.reveal .xd-timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reveal .xd-timeline-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--r-background-color);
+  border: 5px solid var(--xd-amber);
+}
+
+.reveal .xd-timeline-day {
+  margin-top: 0.4em;
+  font-weight: 700;
+  color: var(--xd-amber);
+  font-size: 0.75em;
+}
+
+.reveal .xd-timeline-what {
+  font-size: 0.62em;
+  max-width: 12em;
+}
+
+.reveal .xd-bars {
+  display: grid;
+  gap: 0.9em;
+  margin: 0.8em 0;
+  text-align: left;
+}
+
+.reveal .xd-bars-row {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.reveal .xd-bars-label {
+  font-size: 0.62em;
+  font-weight: 600;
+}
+
+.reveal .xd-bars-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 52px;
+}
+
+.reveal .xd-bars-fill {
+  height: 100%;
+  border-radius: 8px;
+  background: var(--tone);
+}
+
+.reveal .xd-bars-caption {
+  font-size: 0.62em;
+  color: var(--xd-muted);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Hub (rôles de l'IA)                                              */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-hub {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 0.5em 1em;
+  align-items: center;
+  justify-items: center;
+  font-size: 0.6em;
+}
+
+.reveal .xd-hub-cell {
+  padding: 0.5em 0.9em;
+  border-radius: 12px;
+  border: 2px solid var(--xd-sky);
+  background: rgb(125 211 252 / 0.08);
+  max-width: 15em;
+}
+
+.reveal .xd-hub-cell .xd-hub-title {
+  color: var(--xd-sky);
+  font-weight: 700;
+  display: block;
+}
+
+.reveal .xd-hub-top {
+  grid-column: 2;
+  grid-row: 1;
+}
+.reveal .xd-hub-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.reveal .xd-hub-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+.reveal .xd-hub-bottom {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.reveal .xd-hub-center {
+  grid-column: 2;
+  grid-row: 2;
+  width: 9em;
+  height: 9em;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1em;
+  border: 3px solid var(--xd-amber);
+  background: rgb(251 191 36 / 0.1);
+}
+
+/* ---------------------------------------------------------------- */
+/* Deux boucles                                                     */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-loops {
+  width: 100%;
+  max-height: 470px;
+}
+
+.reveal .xd-loop-outer path {
+  fill: none;
+  stroke: var(--xd-amber);
+  stroke-width: 5;
+}
+
+.reveal .xd-loop-inner path {
+  fill: none;
+  stroke: var(--xd-sky);
+  stroke-width: 4;
+}
+
+.reveal .xd-marker-amber {
+  fill: var(--xd-amber);
+}
+
+.reveal .xd-marker-sky {
+  fill: var(--xd-sky);
+}
+
+.reveal .xd-loop-monday rect {
+  fill: #0f172a;
+  stroke: var(--xd-amber);
+  stroke-width: 3;
+}
+
+.reveal .xd-loop-monday text {
+  fill: var(--xd-amber);
+  font-size: 22px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.reveal .xd-loop-inner-label {
+  fill: var(--r-main-color);
+  font-size: 22px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.reveal .xd-loop-caption {
+  fill: var(--xd-sky);
+  font-size: 22px;
+  text-anchor: middle;
+}
+
+.reveal .xd-loops-legend {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  gap: 1em;
+  text-align: left;
+  font-size: 0.75em;
+}
+
+.reveal .xd-loops-legend > div {
+  padding: 0.5em 0.8em;
+  border-left: 5px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+  border-radius: 0 10px 10px 0;
+}
+
+.reveal .xd-loops-legend .xd-legend-title {
+  color: var(--tone);
+  font-weight: 700;
+}
+
+.reveal .xd-loops-legend p {
+  margin: 0.2em 0 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Responsabilités                                                  */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-resp {
+  display: grid;
+  gap: 1.1em;
+  font-size: 0.62em;
+}
+
+.reveal .xd-resp-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.reveal .xd-resp-when {
+  width: 6.5em;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.reveal .xd-resp-box {
+  flex: 1;
+  padding: 0.6em 0.8em;
+  border-radius: 12px;
+  border: 2px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  text-align: left;
+}
+
+.reveal .xd-resp-who {
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.reveal .xd-resp-crown {
+  margin-left: 0.4em;
+  padding: 0.05em 0.5em;
+  font-size: 0.85em;
+  border-radius: 999px;
+  background: var(--xd-amber);
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.reveal .xd-resp-handoff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--xd-muted);
+  font-size: 1.4em;
+}
+
+.reveal .xd-resp-handoff span {
+  font-size: 0.65em;
+}
+
+.reveal .xd-resp-shared {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 1.2em 0.8em 0.6em;
+  border: 2px dashed var(--xd-amber);
+  border-radius: 16px;
+}
+
+.reveal .xd-resp-shared-label {
+  position: absolute;
+  top: -0.8em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 0.6em;
+  background: var(--r-background-color);
+  color: var(--xd-amber);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reveal .xd-resp-both {
+  font-size: 1.6em;
+  color: var(--xd-amber);
+}
+
+/* ---------------------------------------------------------------- */
+/* Relais versus réseau                                             */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-relay {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+  align-items: start;
+}
+
+.reveal .xd-relay figure {
+  margin: 0;
+}
+
+.reveal .xd-relay svg {
+  width: 100%;
+}
+
+.reveal .xd-relay figcaption {
+  font-size: 0.65em;
+  font-weight: 700;
+}
+
+.reveal .xd-node circle {
+  stroke-width: 3;
+  fill: #0f172a;
+}
+
+.reveal .xd-node text {
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.reveal .xd-node-muted circle {
+  stroke: var(--xd-muted);
+}
+.reveal .xd-node-muted text {
+  fill: var(--xd-muted);
+}
+.reveal .xd-node-accent circle {
+  stroke: var(--xd-amber);
+}
+.reveal .xd-node-accent text {
+  fill: var(--xd-amber);
+}
+
+.reveal .xd-edge-muted {
+  stroke: var(--xd-muted);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+
+.reveal .xd-edge-accent {
+  stroke: var(--xd-amber);
+  stroke-width: 3;
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------------------- */
+/* Goulot d'étranglement                                            */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-neck {
+  display: grid;
+  gap: 1em;
+  margin: 0.6em 0;
+}
+
+.reveal .xd-neck-row {
+  display: grid;
+  grid-template-columns: 5.5em 1fr 8em;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.reveal .xd-neck-when {
+  font-weight: 700;
+  font-size: 0.7em;
+  text-align: left;
+}
+
+.reveal .xd-neck-pipe {
+  display: flex;
+  align-items: center;
+  height: 140px;
+}
+
+.reveal .xd-neck-stage {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6em;
+  font-weight: 700;
+  background: rgb(125 211 252 / 0.15);
+  border-top: 3px solid var(--xd-sky);
+  border-bottom: 3px solid var(--xd-sky);
+}
+
+.reveal .xd-neck-stage.xd-neck-narrow {
+  height: 32%;
+  background: rgb(253 164 175 / 0.25);
+  border-color: var(--xd-rose);
+  color: var(--xd-rose);
+}
+
+.reveal .xd-neck-note {
+  font-size: 0.62em;
+  color: var(--xd-muted);
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------- */
+/* Une après-midi                                                   */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-afternoon {
+  margin: 0.4em 0 0.6em;
+}
+
+.reveal .xd-afternoon-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.5em;
+  color: var(--xd-muted);
+  border-bottom: 3px solid var(--xd-line);
+  padding-bottom: 0.3em;
+}
+
+.reveal .xd-afternoon-pings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6em;
+  margin-top: 0.6em;
+}
+
+.reveal .xd-afternoon-ping {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4em 0.6em;
+  border-radius: 12px;
+  border: 2px solid var(--xd-sky);
+  background: rgb(125 211 252 / 0.08);
+  font-size: 0.55em;
+}
+
+.reveal .xd-afternoon-who {
+  font-weight: 700;
+  color: var(--xd-sky);
+}
+
+.reveal .xd-afternoon-what {
+  color: var(--xd-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Cycles                                                           */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-cycles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.8em;
+  align-items: end;
+  height: 240px;
+  margin: 0.3em 0 0.6em;
+}
+
+.reveal .xd-cycles-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.reveal .xd-cycles-bar {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+  background: color-mix(in srgb, var(--tone) 70%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reveal .xd-cycles-bar span {
+  font-size: 0.45em;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.reveal .xd-cycles-label {
+  margin-top: 0.3em;
+  font-size: 0.55em;
+  font-weight: 600;
+}
+
+.reveal .xd-cycles-flag {
+  margin-bottom: 0.4em;
+  padding: 0.1em 0.6em;
+  font-size: 0.55em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--xd-rose);
+  border: 2px solid var(--xd-rose);
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Cascade des horizons de décision                                 */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-cascade {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  width: 86%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.reveal .xd-cascade-step {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  width: 72%;
+  padding: 0.45em 0.9em;
+  border: 2px solid var(--tone);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  font-size: 0.8em;
+}
+
+.reveal .xd-cascade-arrow {
+  position: absolute;
+  left: -1.3em;
+  top: -0.6em;
+  color: var(--xd-muted);
+  font-weight: 800;
+}
+
+.reveal .xd-cascade-label {
+  font-weight: 700;
+}
+
+.reveal .xd-cascade-when {
+  color: var(--xd-muted);
+  font-size: 0.85em;
+}
+
+.reveal .xd-cascade-state {
+  margin-left: auto;
+  color: var(--tone);
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------- */
+/* Divers                                                           */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1em;
+  align-items: stretch;
+}
+
+.reveal .xd-versus-sep {
+  align-self: center;
+  font-size: 1.2em;
+  color: var(--xd-amber);
+  font-weight: 700;
+}
+
+.reveal .xd-big-question {
+  font-size: 1.35em;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.reveal .xd-big-question em {
+  color: var(--xd-amber);
+  font-style: normal;
+}
+
+.reveal .xd-spacer {
+  height: 0.6em;
+}
+
+/* ---------------------------------------------------------------- */
+/* Étagère à problèmes                                              */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-shelf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.reveal .xd-shelf-row {
+  display: flex;
+  gap: 0.45em;
+  align-items: flex-end;
+  padding: 0 0.6em;
+  border-bottom: 8px solid var(--xd-line);
+}
+
+.reveal .xd-box {
+  position: relative;
+  width: 6.4em;
+  height: 3.6em;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--xd-muted);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--xd-muted) 12%, transparent);
+  color: var(--xd-muted);
+  font-size: 0.7em;
+}
+
+.reveal .xd-box::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  right: 0;
+  border-top: 2px solid var(--xd-muted);
+}
+
+.reveal .xd-box-layer {
+  position: absolute;
+  inset: -2px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--tone);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 22%, var(--xd-panel));
+  color: var(--tone);
+  font-weight: 700;
+}
+
+.reveal .xd-shelf-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6em;
+  width: 100%;
+}
+
+.reveal .xd-shelf-step {
+  padding: 0.4em 0.7em;
+  border-left: 4px solid var(--xd-amber);
+  font-size: 0.6em;
+  text-align: left;
+}
+
+.reveal .xd-shelf-when {
+  display: block;
+  color: var(--xd-amber);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- */
+/* Branches                                                         */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-branches {
+  display: block;
+  width: 100%;
+}
+
+.reveal .xd-branches-label {
+  fill: var(--xd-muted);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.reveal .xd-branches-main {
+  stroke: var(--xd-muted);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.reveal .xd-branches-long {
+  fill: none;
+  stroke: var(--xd-amber);
+  stroke-width: 5;
+}
+
+.reveal .xd-branches-short {
+  fill: none;
+  stroke: var(--xd-sky);
+  stroke-width: 5;
+}
+
+.reveal .xd-branches-conflict {
+  fill: var(--xd-rose);
+  font-size: 34px;
+  text-anchor: middle;
+}
+
+/* ---------------------------------------------------------------- */
+/* Plan                                                             */
+/* ---------------------------------------------------------------- */
+
+.reveal ol.xd-agenda {
+  display: block;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: 78%;
+  text-align: left;
+}
+
+.reveal .xd-agenda-item {
+  display: grid;
+  grid-template-columns: 2.4em 1fr auto;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.35em 0;
+  border-bottom: 1px solid var(--xd-line);
+  font-size: 0.85em;
+}
+
+.reveal .xd-agenda-item:last-child {
+  border-bottom: none;
+}
+
+.reveal .xd-agenda-n {
+  color: var(--xd-amber);
+  font-weight: 800;
+}
+
+.reveal .xd-agenda-title {
+  font-weight: 700;
+}
+
+.reveal .xd-agenda-sub {
+  color: var(--xd-muted);
+  font-size: 0.8em;
+}
+
+.reveal .xd-statement-follow {
+  margin-top: 1.4em;
+  font-size: 0.95em;
+  color: var(--xd-muted);
+}
+
+.reveal .xd-statement-follow em {
+  color: var(--xd-amber);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- */
+/* Sprint → cycle et semaine type                                   */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.reveal .xd-switch-pill {
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--tone);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+  font-weight: 700;
+}
+
+.reveal .xd-switch-pill.xd-tone-muted {
+  text-decoration: line-through;
+}
+
+.reveal .xd-switch-pill small {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-left: 0.3em;
+  font-size: 0.7em;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.reveal .xd-switch-arrow {
+  color: var(--xd-amber);
+  font-weight: 700;
+}
+
+.reveal .xd-week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4em;
+  font-size: 0.6em;
+}
+
+.reveal .xd-week-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  min-height: 6.5em;
+  padding: 0.5em;
+  border: 1px solid var(--xd-line);
+  border-radius: 10px;
+  background: var(--xd-panel);
+}
+
+.reveal .xd-week-name {
+  color: var(--xd-muted);
+  font-weight: 700;
+}
+
+.reveal .xd-week-slot {
+  padding: 0.3em 0.4em;
+  border-left: 4px solid var(--tone);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  font-weight: 600;
+}
+
+.reveal .xd-subtitle {
+  margin: 1em 0 0.4em;
+  color: var(--xd-amber);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- */
+/* Fil de discussion                                                */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-chats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+
+.reveal .xd-chat {
+  overflow: hidden;
+  border: 2px solid var(--tone);
+  border-radius: 18px;
+  background: #0b1220;
+  text-align: left;
+}
+
+.reveal .xd-chat-head {
+  padding: 0.35em 0.8em;
+  background: color-mix(in srgb, var(--tone) 22%, var(--xd-panel));
+  color: var(--tone);
+  font-size: 0.7em;
+  font-weight: 800;
+}
+
+.reveal .xd-chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  min-height: 9em;
+  padding: 0.8em;
+  font-size: 0.7em;
+}
+
+.reveal .xd-chat-msg {
+  max-width: 82%;
+  padding: 0.5em 0.8em;
+  border-radius: 14px;
+  line-height: 1.3;
+}
+
+.reveal .xd-chat-left {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: var(--xd-panel);
+}
+
+.reveal .xd-chat-right {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: color-mix(in srgb, var(--tone) 28%, var(--xd-panel));
+}
+
+.reveal .xd-chat-who {
+  display: block;
+  margin-bottom: 0.15em;
+  color: var(--xd-sky);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.reveal .xd-chat-right .xd-chat-who {
+  color: var(--tone);
+}
+
+/* ---------------------------------------------------------------- */
+/* Qui propose des idées                                            */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-who {
+  display: grid;
+  gap: 1em;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.reveal .xd-who-row {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.reveal .xd-who-when {
+  text-align: right;
+  font-size: 0.75em;
+  font-weight: 800;
+  color: var(--xd-muted);
+}
+
+.reveal .xd-who-now .xd-who-when {
+  color: var(--xd-amber);
+}
+
+.reveal .xd-who-link {
+  color: var(--xd-muted);
+  font-size: 0.8em;
+  font-weight: 800;
+}
+
+.reveal .xd-who-now .xd-who-link {
+  color: var(--xd-amber);
+}
+
+.reveal .xd-who-role {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0.5em;
+  border: 2px solid var(--xd-line);
+  border-radius: 14px;
+  color: #e2e8f0;
+  font-size: 0.7em;
+  font-weight: 700;
+}
+
+.reveal .xd-who-bulbs {
+  display: flex;
+  gap: 0.1em;
+}
+
+.reveal .xd-who-bulb {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.reveal .xd-who-off {
+  filter: grayscale(1);
+  opacity: 0.15;
+}
+
+.reveal .xd-who-on {
+  border-color: var(--xd-amber);
+  background: color-mix(in srgb, var(--xd-amber) 12%, transparent);
+  color: #f8fafc;
+}
+
+.reveal .xd-who-badge {
+  position: absolute;
+  top: -0.8em;
+  right: -0.5em;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: var(--xd-amber);
+  color: #0f172a;
+  font-size: 0.7em;
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------- */
+/* Ce qu'on garde d'XP / ce qu'on change                             */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-xpdiff {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 1em;
+  text-align: left;
+}
+
+.reveal .xd-xpdiff-col {
+  padding: 0.6em 0.9em;
+  border: 2px solid var(--tone);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tone) 7%, transparent);
+}
+
+.reveal .xd-xpdiff-head {
+  margin-bottom: 0.4em;
+  color: var(--tone);
+  font-size: 0.75em;
+  font-weight: 800;
+}
+
+.reveal .xd-xpdiff-item {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  padding: 0.3em 0;
+  border-top: 1px solid var(--xd-line);
+  font-size: 0.65em;
+}
+
+.reveal .xd-xpdiff-mark {
+  color: var(--tone);
+  font-weight: 800;
+}
+
+.reveal .xd-xpdiff-from {
+  color: var(--xd-muted);
+  text-decoration: line-through;
+}
+
+.reveal .xd-xpdiff-arrow {
+  color: var(--tone);
+  font-weight: 800;
+}
+
+.reveal .xd-xpdiff-item strong {
+  color: #f8fafc;
+}
+
+.reveal .xd-xpdiff-keep {
+  flex-wrap: nowrap;
+}
+
+.reveal .xd-relay-arrow {
+  stroke: var(--xd-muted);
+  stroke-width: 3;
+}
+
+.reveal .xd-marker-muted {
+  fill: var(--xd-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Rôles redéfinis                                                  */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-shift {
+  display: grid;
+  grid-template-columns: 4em 1fr auto 1fr;
+  /* Contrebalance la colonne des rôles pour centrer les deux colonnes de cases. */
+  padding-right: 4.6em;
+  gap: 0.5em 0.6em;
+  align-items: center;
+  text-align: left;
+}
+
+.reveal .xd-shift-head {
+  color: var(--xd-muted);
+  font-size: 0.65em;
+  font-weight: 800;
+  text-align: center;
+}
+
+.reveal .xd-shift-head-after {
+  color: var(--xd-amber);
+}
+
+.reveal .xd-shift-role {
+  font-size: 0.75em;
+  font-weight: 800;
+  text-align: right;
+}
+
+.reveal .xd-shift-cell {
+  padding: 0.55em 0.8em;
+  border: 2px solid var(--tone);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.reveal .xd-shift-arrow {
+  color: var(--xd-amber);
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------- */
+/* Liste des qualités requises                                      */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-needs {
+  margin-top: 0.4em;
+}
+
+.reveal .xd-needs-title {
+  margin: 0 0 0.3em;
+  color: var(--xd-amber);
+  font-size: 0.7em;
+  font-weight: 800;
+}
+
+.reveal .xd-needs ul {
+  display: grid;
+  grid-template-columns: auto;
+  justify-content: center;
+  gap: 0.15em;
+  margin: 0;
+  font-size: 0.7em;
+  text-align: left;
+}
+
+.reveal .xd-large-cards .xd-card {
+  font-size: 0.8em;
+}
+
+/* ---------------------------------------------------------------- */
+/* Conclusion : le système en un cycle                              */
+/* ---------------------------------------------------------------- */
+
+.reveal .xd-cycle {
+  display: block;
+  width: 82%;
+  margin: 0 auto;
+}
+
+.reveal .xd-cycle-arc {
+  fill: none;
+  stroke: var(--xd-amber);
+  stroke-width: 5;
+}
+
+.reveal .xd-cycle-node rect {
+  fill: var(--xd-panel);
+  stroke: var(--xd-amber);
+  stroke-width: 3;
+}
+
+.reveal .xd-cycle-label {
+  fill: #f8fafc;
+  font-size: 26px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.reveal .xd-cycle-sub {
+  fill: var(--xd-muted);
+  font-size: 18px;
+  text-anchor: middle;
+}
+
+.reveal .xd-cycle-center {
+  fill: var(--xd-muted);
+  font-size: 22px;
+  font-style: italic;
+  text-anchor: middle;
+}

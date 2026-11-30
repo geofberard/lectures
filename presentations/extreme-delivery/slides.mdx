@@ -1,0 +1,937 @@
+import {
+  Afternoon,
+  Agenda,
+  Branches,
+  Bubble,
+  Card,
+  Chat,
+  Caveat,
+  Chapter,
+  Flow,
+  GapBars,
+  Grid,
+  Horizons,
+  LearnPath,
+  XpDiff,
+  BeforePath,
+  RelayVsMesh,
+  RoleShift,
+  Shelf,
+  SystemCycle,
+  SprintToCycle,
+  Responsibilities,
+  Statement,
+  TwoLoops,
+  WeekCalendar,
+  WhoProposes,
+  WeekendTimeline,
+} from "./visuals";
+
+export const meta = {
+  title: "L'IA accélère le dev. Et notre organisation ?",
+  description:
+    "Retour d'expérience : quand l'IA change la vitesse de construction, il faut changer la vitesse de décision. Extreme Delivery, nom provisoire.",
+  date: "2026-11-29",
+};
+
+<div className="xd-title">
+  <p className="xd-kicker">Retour d'expérience</p>
+
+  # L'IA accélère le dev.<br />Et notre organisation ?
+
+  <p className="lead">Extreme Delivery, un nom provisoire pour une expérimentation bien réelle</p>
+
+  <p className="xd-author">Geoffrey Berard · Staff Engineer · lesfurets, comparateur d'assurances en ligne</p>
+</div>
+
+<Notes>
+
+**0:00 · Ouverture · 2 min**
+
+- Main levée : « Qui a construit en quelques jours avec l'IA… puis attendu des semaines dans le process ? »
+- Staff Engineer, lesfurets
+- Pas « devs X fois plus productifs » : ce qui se passe **autour** des devs
+- Un retour d'expérience, pas une méthode
+
+</Notes>
+
+***
+
+## Ce que je vais vous raconter
+
+<Agenda
+  items={[
+    { title: "Le déclic", sub: "une opportunité, une frustration" },
+    { title: "L'IA change les règles du jeu", sub: "pourquoi maintenant" },
+    { title: "Notre réponse : Extreme Delivery", sub: "une expérimentation" },
+    { title: "Ce que ça a changé", sub: "des résultats" },
+    { title: "Limites et questions ouvertes", sub: "ce qui reste à explorer" },
+  ]}
+/>
+
+<Notes>
+
+- Pas de métriques : je distingue vu / pensé / supposé / inconnu
+- Projet non public : volontairement vague
+
+</Notes>
+
+---
+
+<Chapter n="01" title="Le déclic">
+
+Notre capacité à construire avait changé. Pas notre façon de travailler ensemble.
+
+</Chapter>
+
+<Notes>
+
+**~2:00 · Chapitre 1 · 6 min**
+
+Tension : on peut aller très vite… et on n'en profite pas.
+
+</Notes>
+
+***
+
+## Notre organisation, avant
+
+<BeforePath />
+
+<div className="xd-spacer" />
+
+Une logique saine : **réduire le risque avant de coder**.
+
+<Fragment as="p" className="lead">
+
+Avec une hypothèse implicite : développer coûte cher, donc ça vaut le coup de bien préparer.
+
+</Fragment>
+
+<Notes>
+
+- Pas absurde : c'est le modèle de beaucoup d'entre vous
+- Produit / UX : semaines de préparation
+- Hypothèse implicite : **développer coûte cher** → revient au chap. 2
+
+</Notes>
+
+***
+
+## Un jeudi, une idée
+
+<WeekendTimeline />
+
+<Fragment as="p" className="lead">
+
+Un prototype fonctionnel, intégrant les capacités clés envisagées pour le projet.
+
+</Fragment>
+
+<Notes>
+
+- Raconter, ne pas lire
+- Jeudi : idée · vendredi : seul avec l'IA · lundi : proto qui tourne
+- Avant : staffing, cadrage. Là : quelques jours
+- Rester sobre, rien sur le projet
+
+</Notes>
+
+***
+
+## Puis… le cycle habituel
+
+<GapBars
+  rows={[
+    { label: "Construire un prototype", caption: "quelques jours", width: 6, tone: "accent" },
+    {
+      label: "Concevoir, spécifier, découper",
+      caption: "plusieurs mois",
+      width: 78,
+      tone: "muted",
+      fragment: true,
+    },
+  ]}
+/>
+
+<Fragment as="p">
+
+La dynamique d'expérimentation **s'arrête**.
+
+</Fragment>
+
+<Notes>
+
+- Ordres de grandeur, pas à l'échelle
+- On avait du concret… on retourne sur le papier
+- **Pas la faute du produit** : il fait ce que l'orga attend
+
+</Notes>
+
+***
+
+<Statement>
+
+Nous avions changé notre capacité à **construire**,<br />pas notre manière de **travailler ensemble**.
+
+</Statement>
+
+<Notes>
+
+- Laisser respirer
+- « On avait accéléré la construction, pas l'apprentissage collectif »
+- → Qu'est-ce que l'IA a vraiment changé ?
+
+</Notes>
+
+---
+
+<Chapter n="02" title="L'IA change les règles du jeu">
+
+Pas seulement un accélérateur.
+
+</Chapter>
+
+<Notes>
+
+**~8:00 · Chapitre 2 · 4 min**
+
+</Notes>
+
+***
+
+## Trois effets
+
+<Grid cols={3}>
+  <Card tone="sky" icon="⚡" title="Produire plus vite">
+
+Code, prototypes, petits problèmes du quotidien.
+
+  </Card>
+  <Card tone="sky" icon="↩" title="Changer d'avis coûte moins cher" fragment>
+
+Tester une hypothèse avant de passer des semaines à la spécifier.
+
+  </Card>
+  <Card tone="accent" icon="🧭" title="Oser l'inconnu" fragment>
+
+S'engager sur des livraisons dans un domaine technique **jamais pratiqué**.
+
+  </Card>
+</Grid>
+
+<div className="xd-spacer" />
+
+<Fragment as="div">
+
+<p className="small muted">Notre retour d'expérience, pas une mesure de productivité.</p>
+
+</Fragment>
+
+<Notes>
+
+- **Plus vite** : petits blocages du quotidien. Pas mesuré
+- **Changer d'avis** : pas une erreur, c'est l'agilité. Moins cher devant du concret
+- **Oser l'inconnu** : livraisons dans un domaine jamais pratiqué (ne pas le nommer)
+- L'IA ne remplace pas l'expertise : elle réduit le coût d'entrée
+
+</Notes>
+
+***
+
+<Statement>
+
+L'IA ne fait pas que nous **accélérer**.<br />Elle nous fait **oser ce qu'on ne savait pas faire**.
+
+</Statement>
+
+<Fragment as="p" className="xd-statement-follow">
+
+Alors pourquoi livrer comme si <em>chaque changement coûtait très cher</em> ?
+
+</Fragment>
+
+<Notes>
+
+- « Pas seulement plus vite ce qu'on savait faire : oser ce qu'on ne savait pas faire »
+- Clic : pourquoi livrer comme si chaque changement coûtait cher ?
+- → C'est la question qui a lancé l'expérimentation
+
+</Notes>
+
+---
+
+<Chapter n="03" title="Notre réponse : Extreme Delivery">
+
+Ce qu'on a changé concrètement.
+
+</Chapter>
+
+<Notes>
+
+**~12:00 · Chapitre 3 · 16 min** · le cœur. Si retard : survoler « Pourquoi Extreme ? »
+
+</Notes>
+
+***
+
+## On est dans une impasse de planification
+
+<div style={{ maxWidth: "820px", margin: "0 auto" }}>
+
+<Grid cols={2}>
+  <Card tone="sky" title="La direction">
+
+Le périmètre prévu n'est **pas assez ambitieux**.
+
+  </Card>
+  <Card tone="sky" title="Le produit">
+
+Le planning est **déjà tendu**, ajouter des demandes met la livraison en risque.
+
+  </Card>
+</Grid>
+
+</div>
+
+<div className="xd-spacer" />
+
+<Fragment as="p" className="lead">
+
+Les devs ont montré qu'ils pouvaient **expérimenter beaucoup plus vite**.
+
+</Fragment>
+
+<Fragment as="p">
+
+Le pari : **construire le delivery autour de ça**.
+
+</Fragment>
+
+<Notes>
+
+- Direction : pas assez ambitieux · produit : planning tendu, à raison
+- Devs : on peut itérer beaucoup plus vite (le proto)
+- **Poussé par la direction, tech + produit. Pas par les devs**
+- Pas une victoire de la tech sur le produit
+
+</Notes>
+
+***
+
+## Une nouvelle organisation
+
+<p className="xd-subtitle">Des itérations plus courtes</p>
+
+<SprintToCycle />
+
+<div className="fragment" data-fragment-index="1">
+
+<p className="xd-subtitle">Des cérémonies allégées</p>
+
+<WeekCalendar />
+
+</div>
+
+<Notes>
+
+- Sprint 2 sem. → **cycle** 1 sem. Changer le mot = changer d'approche
+- Stand-up chaque matin · démo vendredi · synchro lundi
+- Le reste : en direct
+
+</Notes>
+
+***
+
+## La démo : des questions, pas des consignes
+
+<Grid cols={2}>
+  <Card tone="muted" icon="🎬" title="Le Braintrust de Pixar">
+
+Un réalisateur montre son film en cours à d'autres réalisateurs. Ils remontent ce qui ne fonctionne pas, ce qui est flou, ce qu'ils n'ont pas compris.
+
+**Ils n'ont aucune autorité** : le réalisateur décide.
+
+<p className="muted">Ed Catmull, *Creativity, Inc.*</p>
+
+  </Card>
+  <Card tone="accent" icon="🗓" title="Notre démo du vendredi" fragment>
+
+L'équipe montre ce qui existe. Les retours sont des **questions**, des doutes, des incompréhensions.
+
+Pas des consignes sur ce qu'il faut faire. Les priorités se décident **le lundi**.
+
+  </Card>
+</Grid>
+
+<div className="xd-spacer" />
+
+<Fragment as="div">
+
+<Grid cols={2}>
+  <Bubble who="Une consigne" tone="muted">« Ajoute un bouton ici. »</Bubble>
+  <Bubble who="Une question" tone="accent">« Je n'ai pas compris ce qui se passe à cette étape. »</Bubble>
+</Grid>
+
+</Fragment>
+
+<Notes>
+
+- La démo change de sens
+- Braintrust (Pixar, *Creativity, Inc.*) : des retours francs, aucune autorité
+- Consigne = ferme la discussion. Question = laisse chercher
+- Retours vendredi, décision lundi
+- Si on relève « le réalisateur décide seul » → annexe
+- → Ces questions = les boîtes
+
+**Annexe**
+
+- Ed Catmull, *Creativity, Inc.* : réalisateurs et scénaristes regardent les films en cours, retours francs sur ce qui ne marche pas ou est confus, sans dire comment faire.
+- Aucune autorité : le réalisateur décide seul. Chez nous, différence assumée : on reprend la qualité des retours, pas la gouvernance. Le produit arbitre, consensus d'abord, la direction peut trancher.
+
+</Notes>
+
+***
+
+## Question-Driven Delivery
+
+<p className="lead">Avant, on avançait sur un <strong>backlog</strong> de fonctionnalités spécifiées.<br />Maintenant, sur des <strong>questions ouvertes</strong>, posées ensemble par métier, produit et tech.</p>
+
+<div className="xd-spacer" />
+
+<Shelf />
+
+<Notes>
+
+- Clic : installer l'image de l'étagère
+- Boîte = question, direction, intuition. Pas un « problème »
+- Vendredi : nouvelles boîtes · lundi : on en ouvre · vendredi suivant : on referme, on remet, on continue
+- La solution reste ouverte
+
+</Notes>
+
+***
+
+## Le changement de paradigme
+
+<div className="xd-band xd-tone-muted">
+  <div className="xd-band-label">Avant<small>(démo = écart à la cible)</small></div>
+  <div>
+    <BeforePath />
+  </div>
+</div>
+
+<div className="xd-band xd-tone-accent fragment">
+  <div className="xd-band-label">Maintenant<small>(démo = apprentissage → décision)</small></div>
+  <div>
+    <LearnPath />
+  </div>
+</div>
+
+<Notes>
+
+**Slide clé : prendre le temps**
+
+- Avant : chemin tracé dès le départ, les sprints le parcourent. Démo = écart à la cible
+- Maintenant : chaque point = une démo. On décide la suite sur ce qu'on a appris
+- On réfléchit toujours, mais sur du concret
+
+</Notes>
+
+***
+
+## Le produit arbitre toujours. Autrement.
+
+<Responsibilities />
+
+<Notes>
+
+- Le produit garde la décision, il l'exerce **autrement**
+- Solution : avec la personne concernée · valeur et priorités : produit
+
+</Notes>
+
+***
+
+## Et en cas de désaccord ?
+
+<Flow
+  tone="sky"
+  fragments
+  steps={[
+    { label: "Métier · Produit · Tech", sub: "cherchent un consensus" },
+    { label: "Pas d'accord ?", sub: "on remonte options et contraintes" },
+    { label: "Comité de direction", sub: "arbitre et fixe la direction" },
+  ]}
+/>
+
+<div className="xd-spacer" />
+
+<Fragment as="p">
+
+Dans les faits, escalade nécessaire **très rarement**.
+
+</Fragment>
+
+
+<Notes>
+
+- Consensus, sinon la direction tranche
+- Très rare
+- Pas que de la bonne entente : un mécanisme existe
+
+</Notes>
+
+***
+
+## Deux boucles, deux types de décisions
+
+<Columns template="1.35fr 1fr">
+  <div>
+    <TwoLoops />
+  </div>
+  <div className="xd-loops-legend">
+    <div className="xd-tone-accent">
+      <span className="xd-legend-title">Boucle hebdo</span>
+      <p>Décide les **priorités**</p>
+    </div>
+    <div className="xd-tone-sky fragment" data-fragment-index="0">
+      <span className="xd-legend-title">Boucle rapide · en continu</span>
+      <p>**Mini hackathon** : dev, métier, produit, UX</p>
+      <p>Décide la **solution**</p>
+    </div>
+  </div>
+</Columns>
+
+<Notes>
+
+- Hebdo : les **priorités** · rapide : la **solution**, plusieurs fois par jour
+- Mini hackathon · plusieurs sujets en parallèle (on attend un retour → on avance ailleurs)
+- Pas juste des sprints d'une semaine
+- → Des boucles courtes, comme XP
+
+</Notes>
+
+***
+
+## Pourquoi « Extreme » ?
+
+<XpDiff
+  keep={[
+    "Des cycles d'une semaine",
+    "Toute l'équipe ensemble",
+    "Pair programming, TDD, intégration continue",
+  ]}
+  change={[
+    { from: "user stories", to: "questions ouvertes" },
+    { from: "décider, puis construire", to: "construire pour décider" },
+    { from: "un client sur site", to: "plusieurs clients, le produit arbitre" },
+    { from: "démo = validation", to: "démo = apprentissage" },
+  ]}
+/>
+
+<Fragment as="p">
+
+XP pousse à réduire **à l'extrême** les boucles de feedback.<br />Avec l'IA, on en crée une directe entre le **code** et la **direction du produit**.
+
+</Fragment>
+
+<Notes>
+
+- XP : pousser le feedback à l'extrême. On garde son socle
+- Clic : ce qu'on change (questions, construire pour décider, plusieurs clients, démo = apprendre)
+- Fin : une boucle directe code ↔ direction du produit
+- Nom de travail
+
+**Annexe**
+
+- XP (Kent Beck, fin des années 90) : cycles d'une semaine, toute l'équipe ensemble, client disponible, pair programming, TDD, CI.
+- Questions vs stories : dans XP, le client écrit des stories, les devs estiment, le client choisit (*planning game*). Une story reste une petite spec. Nous : une question, une direction, au mieux des pseudo-stories très méta.
+- Construire pour décider : XP a le *spike* (proto pour lever une incertitude), mais en exception. Avec l'IA, c'est le mode par défaut.
+- Plusieurs clients en parallèle (marketing, finance, commercial, UX), le produit arbitre. D'où le goulot du chap. 5.
+- Démo : dans XP, la fin d'itération vérifie le livré. Chez nous, elle fait émerger les questions.
+- Lean Startup (construire, mesurer, apprendre) : plus proche sur la boucle code ↔ décision.
+- Nom envisagé aussi : « Demo-Driven Delivery », écarté (le sujet est l'organisation, pas les démos).
+- À vérifier avant le talk : pratiques XP citées de mémoire (2e éd., 2004 : Weekly Cycle, Whole Team, Sit Together).
+
+</Notes>
+
+***
+
+<Statement>
+
+On ne cherche plus à **prédire** quoi construire.<br />On **prototype**, on **ajuste**, on recommence.
+
+</Statement>
+
+<Notes>
+
+- Approche Lean, poussée par l'IA
+- → Concrètement, qu'est-ce que ça a donné ?
+
+</Notes>
+
+---
+
+<Chapter n="04" title="Ce que ça a changé">
+
+Ce qu'on a observé.
+
+</Chapter>
+
+<Notes>
+
+**~28:00 · Chapitre 4 · 10 min** · distinguer observé et interprété
+
+</Notes>
+
+***
+
+## Moins d'attente, plus de valeur livrée
+
+<Flow
+  tone="sky"
+  fragments
+  steps={[
+    { label: "Cadrage initial", sub: "ancien delivery : demandes mises de côté, planning trop chargé", tone: "muted" },
+    { label: "Après 3 cycles", sub: "ces mêmes demandes ont déjà été prises en compte" },
+    { label: "Après 4 cycles", sub: "le périmètre initial de la livraison est dépassé" },
+  ]}
+/>
+
+<Fragment as="div">
+
+<Caveat>
+
+Difficile de mesurer un écart de productivité : on n'est pas arrivés au même endroit que le plan initial.<br />Mais la valeur a été livrée **2 fois plus vite** : toutes les questions traitées, en **80/20**.
+
+</Caveat>
+
+</Fragment>
+
+<Notes>
+
+- Demandes écartées au cadrage → prises en compte après 3 cycles
+- Après 4 cycles : périmètre initial (3 mois) dépassé
+- **Pas « 3× plus productifs »** : la salle fera le calcul
+- 80/20 imposé par les cycles courts
+- « 2 fois plus vite » : avoir la justification (annexe)
+
+**Annexe**
+
+- On n'a pas mesuré la productivité ; le résultat diffère du plan initial, donc pas comparable.
+- On ne sait pas isoler l'effet de l'IA, de l'organisation et d'un projet neuf.
+- À préparer : sur quoi repose « 2 fois plus vite » ? Objection possible : 4 semaines contre 3 mois, ça ferait plutôt 3 fois.
+
+</Notes>
+
+***
+
+## Moins de relais, plus de conversations
+
+<RelayVsMesh />
+
+<Fragment as="p" className="small">
+
+Moins de réunions formelles, plus d'interactions directes.
+
+</Fragment>
+
+<Notes>
+
+- Avant : chacun son étape, on passe le relais
+- Maintenant : on montre, on réagit tout de suite
+
+</Notes>
+
+***
+
+## Moins de plan, plus de valeur cumulée
+
+<div className="xd-chats">
+  <Chat
+    title="Avant"
+    messages={[
+      { who: "Dev", side: "left", text: "L'essentiel ira vite. Mais quelques détails de la spec ajoutent beaucoup de complexité et prendront bien plus de temps." },
+      { who: "Produit", side: "right", text: "Il faut trouver une solution, c'est ce qui a été priorisé." },
+    ]}
+  />
+  <Chat
+    title="Maintenant"
+    tone="accent"
+    fragment
+    messages={[
+      { who: "Dev", side: "left", text: "L'essentiel du besoin est couvert. Restent quelques détails trop complexes, qui demanderaient d'autres cycles." },
+      { who: "Produit", side: "right", text: "C'est déjà très bien comme ça. Mieux vaut avancer sur un autre sujet, on verra plus tard." },
+    ]}
+  />
+</div>
+
+<Fragment as="p">
+
+Chaque détail s'arbitre : **ce qu'il apporte** face à **ce qu'il coûte**.
+
+</Fragment>
+
+<Notes>
+
+- Un effet de bord, non anticipé
+- Les détails : peu de valeur, beaucoup de temps
+- Valeur cumulée de toutes les features, pas le max sur une
+
+</Notes>
+
+***
+
+## Moins d'exécutants, plus de contributeurs
+
+<WhoProposes />
+
+<Notes>
+
+- Avant : un relais, les devs en bout de chaîne
+- Maintenant : tout le monde propose, le produit tranche
+- Une idée n'a plus besoin d'une spec pour exister
+
+</Notes>
+
+***
+
+## Quand les devs proposent
+
+<Grid cols={2}>
+  <Card tone="muted" title="Avant">
+
+Une proposition d'un dev est refusée : **pas dans les spécifications**.
+
+<p className="muted">Plus tard, un dirigeant demande… la même chose.</p>
+
+  </Card>
+  <Card tone="accent" title="Pendant l'expérimentation" fragment>
+
+Une idée jugée **irréaliste** par le métier.
+
+<p className="muted">Un dev la prototype de lui-même et la montre **le lendemain**.</p>
+
+  </Card>
+</Grid>
+
+<Fragment as="p">
+
+Résultat : des devs **motivés**, qui font de la veille, cherchent, proposent.
+
+</Fragment>
+
+<Notes>
+
+- Avant : idée refusée (pas dans la spec)… demandée plus tard par un dirigeant
+- Maintenant : idée « irréaliste » → prototypée, montrée le lendemain
+- Message : **motivation** des devs (veille, propositions)
+
+</Notes>
+
+***
+
+## Des rôles redéfinis, chacun y gagne
+
+<RoleShift
+  rows={[
+    { role: "Produit", before: "Peur de perdre la main", after: "Décide sur du concret" },
+    { role: "Devs", before: "Exécutants", after: "Contribuent au produit" },
+  ]}
+/>
+
+<Notes>
+
+- Produit : la peur de perdre la main s'est dissipée
+- Ressenti positif, pas une enquête
+
+</Notes>
+
+***
+
+<Statement>
+
+Ce ne sont pas les devs qui ont accéléré.<br />C'est **toute l'équipe**.
+
+</Statement>
+
+<Notes>
+
+- Répond au titre du talk
+- Insister sur **ensemble**
+- → Si toute l'équipe accélère, les décideurs sont très sollicités
+
+</Notes>
+
+---
+
+<Chapter n="05" title="Limites et questions ouvertes">
+
+Ce qu'on n'a pas résolu, et ce qu'on n'a pas encore testé.
+
+</Chapter>
+
+<Notes>
+
+**~38:00 · Chapitre 5 · 6 min**
+
+« Ça a l'air rose. Ça ne l'est pas complètement. »
+
+</Notes>
+
+***
+
+## Le goulot se déplace vers la décision
+
+<Afternoon />
+
+<Fragment as="p">
+
+L'IA accélère les devs. **Elle n'accélère pas les décisions humaines.**
+
+</Fragment>
+
+<Fragment as="div" className="xd-needs">
+
+<p className="xd-needs-title">Ce que ça demande côté produit et métier</p>
+
+- Être disponible
+- Changer vite de contexte
+- Décider vite, sans formalisme
+- Faire confiance pour laisser avancer
+- Avoir des objectifs métier clairs
+
+</Fragment>
+
+<Notes>
+
+- Avant on attendait le code, maintenant les décisions
+- Vécu : 3-4 discussions par après-midi côté marketing / UX
+- Pas un défaut des décideurs : une compétence d'organisation
+
+</Notes>
+
+***
+
+## Et la roadmap à 2-3 ans ?
+
+<Horizons />
+
+<Notes>
+
+- Une cascade : la roadmap cadre le projet, qui cadre la semaine
+- Bas : on sait faire (date fixe, rétroplanning collectif)
+- Clic : roadmap 2-3 ans ? On ne sait pas. Pas de réponse inventée, preneur de retours
+
+</Notes>
+
+***
+
+## Le code aussi doit changer d'échelle
+
+<Branches part="today" />
+
+<p className="small">Avec l'IA : **plus de code modifié, plus vite** → plus de risques de conflit</p>
+
+<Fragment as="div">
+
+<Branches part="target" />
+
+</Fragment>
+
+<Fragment as="p">
+
+L'organisation a suivi. **Pas encore notre gestion des branches.**
+
+</Fragment>
+
+<Notes>
+
+- La CI marche : c'est la **durée de vie des branches** qui doit évoluer
+- Objectif : intégrer plus souvent dans `main`
+- Chantier ouvert : ne pas présenter de solution comme acquise
+
+**Annexe**
+
+- Pistes classiques si on demande : branches courtes, feature flags, PR plus petites. Pas encore en place chez nous.
+
+</Notes>
+
+***
+
+## Pas pour tout, pas tout le temps
+
+<div className="xd-large-cards">
+
+<Grid cols={2}>
+  <Card tone="green" icon="✓" title="Testé">
+
+**Nouveau produit**, forte incertitude.
+
+<p className="muted">Dans l'esprit du *Lean Startup*.</p>
+
+  </Card>
+  <Card tone="rose" icon="🔋" title="Usant" fragment>
+
+Savoir alterner avec des **phases plus calmes**.
+
+<p className="muted">Comme le *cool-down* de Shape Up.</p>
+
+  </Card>
+</Grid>
+
+</div>
+
+<Notes>
+
+- Testé : nouveau produit, forte incertitude → **très bien marché**
+- **Pas testé ailleurs** (legacy, dépendances externes) : prudence
+- Usant : alterner, comme notre cycle de consolidation (annexe)
+
+**Annexe**
+
+- Cycle de consolidation : après 4 cycles intensifs, refactoring, doc, dette. Demandé par les devs depuis des semaines, **proposé par le produit** quand les sujets manquaient.
+- Tombé dans un creux de la demande : heureuse coïncidence, pas un modèle. La qualité reste une préoccupation continue.
+- Shape Up (Basecamp) : un *cool-down* après chaque cycle. Chez eux planifié, chez nous émergé. Le planifier : piste non testée.
+- Lean Startup (Eric Ries) : construire, mesurer, apprendre, pensé pour les nouveaux produits en forte incertitude.
+
+</Notes>
+
+---
+
+## En résumé
+
+<SystemCycle />
+
+<Fragment as="p" className="xd-big-question">
+
+L'IA a accéléré le <em>dev</em>.<br />On a adapté tout le <em>delivery</em> à cette vitesse.
+
+</Fragment>
+
+<Notes>
+
+**~44:00 · Conclusion · 2 min**
+
+- Le cycle = tout le système en une image
+- La phrase finale répond au titre
+- Pour lancer les questions : « Si vos devs construisaient deux fois plus vite, votre organisation saurait-elle décider aussi vite ? »
+- Pistes et questions probables : annexe
+
+**Annexe**
+
+- Pistes à essayer : montrer avant de spécifier · démos à questions · **regarder qui décide** (la plus importante) · séparer solution et priorités · questionner le coût de chaque détail · s'autoriser à ralentir.
+- Ce qui l'a rendu possible : autonomie technique, métier et produit disponibles, confiance, gouvernance claire, accepter l'incertitude.
+- Questions probables :
+  - Taille de l'équipe, durée ? À préciser.
+  - Conflits de merge ? Pas résolu, objectif : intégrer plus souvent dans `main`.
+  - Comment vous mesurez ? Pas de mesure de productivité : périmètre livré, demandes écartées traitées.
+  - Qualité, dette ? Cycle de consolidation. Une vigilance, pas un problème résolu.
+  - Chez nous (legacy) ? Pas testé, probablement plus difficile.
+  - Le produit a perdu son rôle ? Non : il décide, plus souvent, devant du concret.
+  - Qui tranche ? Consensus, sinon la direction. Très rare.
+  - Shape Up, dual-track ? Des cousinages. On est partis d'un constat.
+  - Les questions en démo ralentissent ? Démo vendredi, décision lundi.
+
+</Notes>
